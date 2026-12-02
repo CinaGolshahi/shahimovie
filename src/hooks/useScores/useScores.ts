@@ -1,10 +1,15 @@
 import { useEffect, useState } from "react";
-import omdbApi from "../../services/omdb";
-import type { IOMDbResponse } from "../../types";
+import mdbListApi from "../../services/mdblist";
+import type { IMovieDetails, IMovieRating } from "../../types/mdblist/movie";
 import getErrorMessage from "../../utils/get-error-message";
 
-const useScores = (imdbId: string | undefined) => {
-  const [scores, setScores] = useState<IOMDbResponse>();
+interface IUseScores {
+  type: "movie" | "show";
+  tmdbId: string | undefined;
+}
+
+const useScores = ({ type, tmdbId }: IUseScores) => {
+  const [scores, setScores] = useState<IMovieRating[]>();
   const [scoresIsLoading, setScoresIsLoading] = useState(true);
   const [scoresError, setScoresError] = useState<string | null>(null);
 
@@ -13,10 +18,10 @@ const useScores = (imdbId: string | undefined) => {
       setScoresIsLoading(true);
       setScoresError(null);
       try {
-        const response = await omdbApi.get<IOMDbResponse>("/", {
-          params: { i: imdbId },
-        });
-        setScores(response.data);
+        const response = await mdbListApi.get<IMovieDetails>(
+          `/tmdb/${type}/${tmdbId}`,
+        );
+        setScores(response.data.ratings);
       } catch (error) {
         setScoresError(getErrorMessage(error));
       } finally {
@@ -25,7 +30,7 @@ const useScores = (imdbId: string | undefined) => {
     };
 
     fetchScores();
-  }, [imdbId]);
+  }, [tmdbId, type]);
 
   return { scores, scoresIsLoading, scoresError };
 };

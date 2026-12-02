@@ -17,7 +17,7 @@ import { CastTab } from "../../components/ui/tabs-pattern/components";
 
 import MediaSection from "../../components/common/media-section";
 import MediaDetailsLoader from "../../components/shared/media-details-loader";
-import RattingBar from "../../components/shared/rating-bar";
+import RatingBar from "../../components/shared/rating-bar";
 import Breadcrumb from "../../components/ui/breadcrumb";
 import TabsPattern from "../../components/ui/tabs-pattern";
 import { DetailsTab } from "../../components/ui/tabs-pattern/components";
@@ -25,10 +25,9 @@ import { DetailsTab } from "../../components/ui/tabs-pattern/components";
 const MovieDetails = () => {
   const { id } = useParams<{ id: string }>();
 
-  const { movie, cast, crew, recommendations, externalIds, movieIsLoading } =
-    useMovie(id);
+  const { movie, cast, crew, recommendations, movieIsLoading } = useMovie(id);
 
-  const { scores, scoresIsLoading } = useScores(externalIds?.imdb_id);
+  const { scores, scoresIsLoading } = useScores({ type: "movie", tmdbId: id });
 
   return (
     <>
@@ -111,10 +110,9 @@ const MovieDetails = () => {
                       )}
                     </div>
 
-                    <RattingBar
+                    <RatingBar
                       scores={scores}
                       scoresIsLoading={scoresIsLoading}
-                      tmdbScore={movie?.vote_average}
                     />
 
                     {movie?.overview && (
