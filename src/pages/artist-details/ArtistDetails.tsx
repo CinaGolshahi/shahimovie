@@ -49,39 +49,41 @@ const ArtistDetails = () => {
                       <ImageOff className="size-8 stroke-gray-700" />
                     )}
                   </div>
-                  <div className="flex flex-col items-center justify-center gap-2 text-center md:w-2/3 md:items-start md:text-start lg:w-3/4 xl:w-2/4">
-                    <div className="flex flex-col gap-1">
-                      <span className="text-xl font-bold md:text-2xl lg:text-3xl xl:text-4xl">
-                        {person?.name}
-                      </span>
-                      {person?.known_for_department && (
-                        <span className="text-sm text-gray-300 italic">
-                          {person.known_for_department}
+                  <div className="flex flex-col items-center justify-center gap-4 text-center md:w-2/3 md:items-start md:text-start lg:w-3/4 xl:w-2/4">
+                    <div className="flex flex-col items-center justify-center gap-2 md:items-start md:text-start">
+                      <div className="flex flex-col gap-1">
+                        <span className="text-xl font-bold md:text-2xl lg:text-3xl xl:text-4xl">
+                          {person?.name}
                         </span>
-                      )}
-                    </div>
-                    <div className="flex flex-col flex-wrap items-center justify-center gap-x-6 text-sm text-gray-400 sm:flex-row">
-                      {person?.birthday && (
-                        <p className="flex gap-6">
-                          <span>{formatDate(person?.birthday)}</span>
-                          <span className="relative flex items-center before:absolute before:-inset-s-4 before:size-1.5 before:rounded-full before:bg-gray-400">
-                            {getAge(person.birthday, person.deathday)}
+                        {person?.known_for_department && (
+                          <span className="text-sm text-gray-300 italic">
+                            {person.known_for_department}
                           </span>
-                        </p>
-                      )}
+                        )}
+                      </div>
+                      <div className="flex flex-col flex-wrap items-center justify-center gap-x-6 text-sm text-gray-400 sm:flex-row">
+                        {person?.birthday && (
+                          <p className="flex gap-6">
+                            <span>{formatDate(person?.birthday)}</span>
+                            <span className="relative flex items-center before:absolute before:-inset-s-4 before:size-1.5 before:rounded-full before:bg-gray-400">
+                              {getAge(person.birthday, person.deathday)}
+                            </span>
+                          </p>
+                        )}
 
-                      {person?.place_of_birth && (
-                        <span className="sm:relative sm:flex sm:items-center sm:before:absolute sm:before:-inset-s-4 sm:before:size-1.5 sm:before:rounded-full sm:before:bg-gray-400">
-                          {person.place_of_birth}
+                        {person?.place_of_birth && (
+                          <span className="sm:relative sm:flex sm:items-center sm:before:absolute sm:before:-inset-s-4 sm:before:size-1.5 sm:before:rounded-full sm:before:bg-gray-400">
+                            {person.place_of_birth}
+                          </span>
+                        )}
+                      </div>
+
+                      {person?.biography && (
+                        <span className="line-clamp-10 text-gray-200">
+                          {person.biography}
                         </span>
                       )}
                     </div>
-
-                    {person?.biography && (
-                      <span className="line-clamp-10 text-gray-200">
-                        {person.biography}
-                      </span>
-                    )}
                   </div>
                 </div>
 

@@ -66,51 +66,56 @@ const MovieDetails = () => {
                       <ImageOff className="size-8 stroke-gray-700" />
                     )}
                   </div>
-                  <div className="flex flex-col items-center justify-center gap-2 text-center md:w-2/3 md:items-start md:text-start lg:w-3/4 xl:w-2/4">
-                    <div className="flex flex-col gap-1">
-                      <span className="text-xl font-bold md:text-2xl lg:text-3xl xl:text-4xl">
-                        {movie?.title}
-                      </span>
-                      {movie?.tagline && (
-                        <span className="text-sm text-gray-300 italic">
-                          {movie.tagline}
+                  <div className="flex flex-col items-center justify-center gap-4 text-center md:w-2/3 md:items-start md:text-start lg:w-3/4 xl:w-2/4">
+                    <div className="flex flex-col items-center justify-center gap-2 md:items-start md:text-start">
+                      <div className="flex flex-col gap-1">
+                        <span className="text-xl font-bold md:text-2xl lg:text-3xl xl:text-4xl">
+                          {movie?.title}
                         </span>
-                      )}
-                    </div>
-                    <div className="text-sm text-gray-300">
-                      {movie?.genres &&
-                        movie?.genres.map((genre, index) => (
-                          <span key={genre.id}>
-                            <span>{genre.name}</span>
-                            {index < movie?.genres.length - 1 && ", "}
-                          </span>
-                        ))}
-                    </div>
-
-                    <div className="flex flex-col flex-wrap items-center justify-center gap-x-6 text-sm text-gray-400 sm:flex-row">
-                      <p className="flex gap-6">
-                        {movie?.release_date && (
-                          <span>{getYearFromDate(movie?.release_date)}</span>
-                        )}
-
-                        {movie?.runtime && (
-                          <span className="relative flex items-center before:absolute before:-inset-s-4 before:size-1.5 before:rounded-full before:bg-gray-400">
-                            {formatRuntime(movie.runtime)}
+                        {movie?.tagline && (
+                          <span className="text-sm text-gray-300 italic">
+                            {movie.tagline}
                           </span>
                         )}
-                      </p>
-
-                      {movie?.production_countries && (
-                        <span className="sm:relative sm:flex sm:items-center sm:before:absolute sm:before:-inset-s-4 sm:before:size-1.5 sm:before:rounded-full sm:before:bg-gray-400">
-                          {movie?.production_countries.map((country, index) => (
-                            <span key={country.iso_3166_1}>
-                              <span>{country.name}</span>
-                              {index < movie?.production_countries.length - 1 &&
-                                ", "}
+                      </div>
+                      <div className="text-sm text-gray-300">
+                        {movie?.genres &&
+                          movie?.genres.map((genre, index) => (
+                            <span key={genre.id}>
+                              <span>{genre.name}</span>
+                              {index < movie?.genres.length - 1 && ", "}
                             </span>
                           ))}
-                        </span>
-                      )}
+                      </div>
+
+                      <div className="flex flex-col flex-wrap items-center justify-center gap-x-6 text-sm text-gray-400 sm:flex-row">
+                        <p className="flex gap-6">
+                          {movie?.release_date && (
+                            <span>{getYearFromDate(movie?.release_date)}</span>
+                          )}
+
+                          {movie?.runtime && (
+                            <span className="relative flex items-center before:absolute before:-inset-s-4 before:size-1.5 before:rounded-full before:bg-gray-400">
+                              {formatRuntime(movie.runtime)}
+                            </span>
+                          )}
+                        </p>
+
+                        {movie?.production_countries && (
+                          <span className="sm:relative sm:flex sm:items-center sm:before:absolute sm:before:-inset-s-4 sm:before:size-1.5 sm:before:rounded-full sm:before:bg-gray-400">
+                            {movie?.production_countries.map(
+                              (country, index) => (
+                                <span key={country.iso_3166_1}>
+                                  <span>{country.name}</span>
+                                  {index <
+                                    movie?.production_countries.length - 1 &&
+                                    ", "}
+                                </span>
+                              ),
+                            )}
+                          </span>
+                        )}
+                      </div>
                     </div>
 
                     <RattingBar
