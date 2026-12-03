@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 
 import { ImageOff } from "lucide-react";
 
-import { useMovie, useScores } from "../../hooks";
+import { useMovie, useRatings } from "../../hooks";
 
 import {
   formatCurrency,
@@ -25,10 +25,12 @@ import { DetailsTab } from "../../components/ui/tabs-pattern/components";
 const MovieDetails = () => {
   const { id } = useParams<{ id: string }>();
 
-  const { movie, cast, crew, recommendations, externalIds, movieIsLoading } =
-    useMovie(id);
+  const { movie, cast, crew, recommendations, movieIsLoading } = useMovie(id);
 
-  const { scores, scoresIsLoading } = useScores(externalIds?.imdb_id);
+  const { ratings, ratingsIsLoading } = useRatings({
+    tmdbId: id,
+    type: "movie",
+  });
 
   return (
     <>
@@ -112,9 +114,8 @@ const MovieDetails = () => {
                     </div>
 
                     <RattingBar
-                      scores={scores}
-                      scoresIsLoading={scoresIsLoading}
-                      tmdbScore={movie?.vote_average}
+                      ratings={ratings}
+                      ratingsIsLoading={ratingsIsLoading}
                     />
 
                     {movie?.overview && (

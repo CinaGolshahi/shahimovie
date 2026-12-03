@@ -1,54 +1,42 @@
-import { Imdb, RottenTomatoes, TheMovieDatabase } from "@thesvg/react";
-import type { IOMDbResponse } from "../../../types";
-import {
-  RatingColorFrom10,
-  RatingColorFrom100,
-} from "../../common/rating-color";
+import type { IMDBMediaRating } from "../../../types";
+import ratingConfig from "../../common/rating-color/rating-config";
 
 interface IRatingBarProps {
-  scores: IOMDbResponse | undefined;
-  scoresIsLoading: boolean | undefined;
-  tmdbScore: number | undefined;
+  ratings: IMDBMediaRating[] | undefined;
+  ratingsIsLoading: boolean | undefined;
   className?: string;
 }
 
 const RatingBar = (props: IRatingBarProps) => {
-  const { scores, scoresIsLoading, tmdbScore, className } = props;
+  const { ratings, ratingsIsLoading, className } = props;
+
+  if (ratingsIsLoading) {
+    return (
+      <div className="my-1 h-6 w-64 animate-pulse rounded-full bg-gray-50/10"></div>
+    );
+  }
 
   return (
-    <>
-      {scoresIsLoading ? (
-        <div className="my-1 h-6 w-64 animate-pulse rounded-full bg-gray-50/10"></div>
-      ) : (
-        <div
-          className={`${className} my-1 flex flex-wrap items-center gap-x-4 transition-all delay-75 duration-300`}
-        >
-          {tmdbScore !== undefined && tmdbScore > 0 && (
-            <div className="flex items-center gap-2">
-              <TheMovieDatabase className="size-5" />
-              <RatingColorFrom10 rating={Number(tmdbScore.toFixed(1))} />
-            </div>
-          )}
-          {scores?.Ratings &&
-            scores.Ratings.map((score) => (
-              <div key={score.Source} className="flex items-center gap-2">
-                {score.Source === "Rotten Tomatoes" && (
-                  <>
-                    <RottenTomatoes className="size-5" />
-                    <RatingColorFrom100 rating={parseFloat(score.Value)} />
-                  </>
-                )}
-                {score.Source === "Internet Movie Database" && (
-                  <>
-                    <Imdb className="size-5 bg-[#F5C518] fill-black" />
-                    <RatingColorFrom10 rating={parseFloat(score.Value)} />
-                  </>
-                )}
-              </div>
-            ))}
-        </div>
-      )}
-    </>
+    <div
+      className={`${className} flex flex-wrap items-center gap-x-4 rounded-full`}
+    >
+      {ratings?.map((item) => {
+        const config = ratingConfig[item.source];
+
+        if (!config || item.value === null) return null;
+
+        const { Icon, Rating } = config;
+
+        return (
+          <div key={item.source} className="flex items-center gap-2">
+            <Icon
+              className={`size-5 ${item.source === "imdb" && "bg-[#F5C518] fill-black"}`}
+            />
+            <Rating rating={item.value} />
+          </div>
+        );
+      })}
+    </div>
   );
 };
 

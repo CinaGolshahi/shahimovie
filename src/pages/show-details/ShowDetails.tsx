@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 
 import { ImageOff } from "lucide-react";
 
-import { useScores, useShow } from "../../hooks";
+import { useRatings, useShow } from "../../hooks";
 
 import { formatDate, getTmdbImageUrl, getYearFromDate } from "../../utils";
 
@@ -21,10 +21,12 @@ import {
 const ShowDetails = () => {
   const { id } = useParams<{ id: string }>();
 
-  const { show, cast, externalIds, recommendations, showIsLoading } =
-    useShow(id);
+  const { show, cast, recommendations, showIsLoading } = useShow(id);
 
-  const { scores, scoresIsLoading } = useScores(externalIds?.imdb_id);
+  const { ratings, ratingsIsLoading } = useRatings({
+    tmdbId: id,
+    type: "show",
+  });
 
   return (
     <>
@@ -111,9 +113,8 @@ const ShowDetails = () => {
                     </div>
 
                     <RattingBar
-                      scores={scores}
-                      scoresIsLoading={scoresIsLoading}
-                      tmdbScore={show?.vote_average}
+                      ratings={ratings}
+                      ratingsIsLoading={ratingsIsLoading}
                     />
 
                     {show?.overview && (
