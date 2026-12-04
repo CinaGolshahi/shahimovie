@@ -11,6 +11,7 @@ A movie, TV show, and artist browser built with React and the TMDB API.
 ![Swiper](https://img.shields.io/badge/Swiper-14-6332F6?logo=swiper&logoColor=white)
 
 ![ShahiMovie home page](docs/images/hero.png)
+
 <!-- IMAGE: Full home page on desktop (hero slider on top, "Movies" section visible below it). Suggested size: 1600x900 (16:9). -->
 
 **Live demo:** https://shahimovie.vercel.app
@@ -35,7 +36,7 @@ A movie, TV show, and artist browser built with React and the TMDB API.
 
 ## About
 
-ShahiMovie is a single-page website for finding movies, TV shows, and artists. Movie and TV data comes from the [TMDB API](https://www.themoviedb.org/documentation/api). Extra ratings (IMDb and Rotten Tomatoes) come from the [OMDb API](https://www.omdbapi.com/). The site uses a dark theme and works on mobile and desktop.
+ShahiMovie is a single-page website for finding movies, TV shows, and artists. Movie and TV data comes from the [TMDB API](https://www.themoviedb.org/documentation/api). Extra ratings (IMDb, Rotten Tomatoes, and TMDB) come from the [MDBList API](https://mdblist.com/api/). The site uses a dark theme and works on mobile and desktop.
 
 ## Features
 
@@ -44,6 +45,7 @@ ShahiMovie is a single-page website for finding movies, TV shows, and artists. M
 The home page opens with a card-style slider of this week's top 10 trending movies and shows. It plays automatically and pauses when you hover over it. On large screens, hovering a slide shows the poster, title, and year. Each slide links to its details page.
 
 ![Hero slider](docs/images/feature-hero-slider.png)
+
 <!-- IMAGE: Close-up of the hero slider on desktop with the hover overlay visible (poster, title, year). Suggested size: 1600x900 (16:9). -->
 
 ### Home page sections
@@ -51,6 +53,7 @@ The home page opens with a card-style slider of this week's top 10 trending movi
 Below the slider, three sections show six popular items each: **Movies**, **TV Shows**, and **Artists**. Each section has a "See more" link to its full page. Loading placeholders show while data loads.
 
 ![Home page sections](docs/images/feature-home-sections.png)
+
 <!-- IMAGE: Home page scrolled down to show the Movies, TV Shows, and Artists sections. Suggested size: 1600x1200 (4:3). -->
 
 ### Browse movies and shows
@@ -58,6 +61,7 @@ Below the slider, three sections show six popular items each: **Movies**, **TV S
 The Movies and Shows pages list titles sorted by popularity. Only titles released up to today are shown. Use the "See More" button to load more pages of results.
 
 ![Browse movies page](docs/images/feature-browse.png)
+
 <!-- IMAGE: The /movies page with the breadcrumb and a grid of poster cards (one card in hover state). Suggested size: 1600x900 (16:9). -->
 
 ### Popular artists
@@ -65,6 +69,7 @@ The Movies and Shows pages list titles sorted by popularity. Only titles release
 The Artists page lists popular people with their photo, name, department, and the titles they are known for. It also has a "See More" button.
 
 ![Popular artists page](docs/images/feature-artists.png)
+
 <!-- IMAGE: The /artists page showing a grid of wide artist cards. Suggested size: 1600x900 (16:9). -->
 
 ### Search
@@ -72,6 +77,7 @@ The Artists page lists popular people with their photo, name, department, and th
 A search modal lets you type a query and see the top 3 matches (movies, shows, or people) after a short delay. Press Enter or click "Find more" to open the full results page at `/search/:search`, which lists movies and shows with a "See More" button.
 
 ![Search modal](docs/images/feature-search.png)
+
 <!-- IMAGE: The search modal open with a query typed and 3 results plus the "Find more" link visible. Suggested size: 1600x900 (16:9). -->
 
 ### Movie details
@@ -84,6 +90,7 @@ Each movie page shows the poster, title, tagline, genres, year, runtime, countri
 The page ends with a recommendations section.
 
 ![Movie details page](docs/images/feature-movie-details.png)
+
 <!-- IMAGE: A movie details page (/movie/:id) showing the backdrop, poster, rating bar, and cast row. Suggested size: 1600x1000 (16:10). -->
 
 ### Show details
@@ -97,9 +104,11 @@ TV show pages show similar information plus the number of seasons and the show s
 The page ends with a recommendations section.
 
 ![Show details page](docs/images/feature-show-details.png)
+
 <!-- IMAGE: A TV show details page (/show/:id) with the Details tab open. Suggested size: 1600x1000 (16:10). -->
 
 ![Seasons and episodes tab](docs/images/feature-show-seasons.png)
+
 <!-- IMAGE: The Seasons tab of a show with a season selected and episode cards visible. Suggested size: 1600x900 (16:9). -->
 
 ### Artist details
@@ -107,6 +116,7 @@ The page ends with a recommendations section.
 Artist pages show the photo, name, department, birth date, birthplace, and biography. A "Known For" row lists up to 10 of the artist's most popular titles. Each one links to its movie or show page.
 
 ![Artist details page](docs/images/feature-artist-details.png)
+
 <!-- IMAGE: An artist details page (/artist/:id) with the biography and "Known For" row. Suggested size: 1600x1000 (16:10). -->
 
 ### Responsive layout
@@ -114,6 +124,7 @@ Artist pages show the photo, name, department, birth date, birthplace, and biogr
 On mobile, a bottom navigation bar links to Home, Movies, Shows, and Artists. On desktop, a fixed header holds the logo. A "Page not found" screen appears for unknown routes.
 
 ![Mobile view](docs/images/feature-mobile.png)
+
 <!-- IMAGE: Mobile screenshots (home page and a details page) with the bottom navigation bar visible, side by side. Suggested size: 1200x1200 (1:1) or two 390x844 phone frames. -->
 
 ## Tech Stack
@@ -129,7 +140,7 @@ On mobile, a bottom navigation bar links to Home, Movies, Shows, and Artists. On
 | Icons        | lucide-react, @thesvg/react                                              |
 | Analytics    | @vercel/analytics                                                        |
 | Code quality | ESLint, typescript-eslint, Prettier (with `prettier-plugin-tailwindcss`) |
-| Data sources | TMDB API, OMDb API                                                       |
+| Data sources | TMDB API, MDBList API                                                    |
 
 ## Getting Started
 
@@ -138,7 +149,7 @@ On mobile, a bottom navigation bar links to Home, Movies, Shows, and Artists. On
 - **Node.js** `^20.19.0` or `>=22.12.0` (required by Vite 8)
 - **npm** (the project has a `package-lock.json`)
 - A **TMDB API read access token** ([get one here](https://www.themoviedb.org/settings/api))
-- An **OMDb API key** ([get one here](https://www.omdbapi.com/apikey.aspx))
+- An **MDBList API key** ([get one here](https://mdblist.com/preferences/#api))
 
 ### Installation
 
@@ -152,14 +163,14 @@ npm install
 
 Create a `.env` file in the project root. This file is ignored by Git.
 
-| Name                     | Description                                                     | Example value            |
-| ------------------------ | --------------------------------------------------------------- | ------------------------ |
-| `VITE_TMDB_ACCESS_TOKEN` | TMDB read access token. Sent as a Bearer token to the TMDB API. | `your_tmdb_access_token` |
-| `VITE_OMDB_API_KEY`      | OMDb API key. Used to load IMDb and Rotten Tomatoes ratings.    | `your_omdb_api_key`      |
+| Name                     | Description                                                            | Example value            |
+| ------------------------ | ---------------------------------------------------------------------- | ------------------------ |
+| `VITE_TMDB_ACCESS_TOKEN` | TMDB read access token. Sent as a Bearer token to the TMDB API.        | `your_tmdb_access_token` |
+| `VITE_MDBLIST_API_KEY`   | MDBList API key. Used to load IMDb, Rotten Tomatoes, and TMDB ratings. | `your_mdblist_api_key`   |
 
 ```env
 VITE_TMDB_ACCESS_TOKEN=your_tmdb_access_token
-VITE_OMDB_API_KEY=your_omdb_api_key
+VITE_MDBLIST_API_KEY=your_mdblist_api_key
 ```
 
 ### Running in development
@@ -190,14 +201,14 @@ npm run lint
 
 ## Network Access
 
-The site loads all its data from the TMDB and OMDb APIs. In some regions, these services can be blocked or slow.
+The site loads all its data from the TMDB and MDBList APIs. In some regions, these services can be blocked or slow.
 
 If this happens:
 
 - **TMDB blocked:** pages can look empty. The site does not show an error message.
-- **OMDb blocked:** the site still works, but IMDb and Rotten Tomatoes ratings show "N/A".
+- **MDBList blocked:** the site still works, but the ratings bar is empty.
 
-Before you report a bug, check that your network can reach `api.themoviedb.org` and `www.omdbapi.com`.
+Before you report a bug, check that your network can reach `api.themoviedb.org` and `api.mdblist.com`.
 
 ## Project Structure
 
@@ -213,8 +224,8 @@ Before you report a bug, check that your network can reach `api.themoviedb.org` 
 │   │   └── ui/              # Button, breadcrumb, logo, tabs
 │   ├── hooks/               # Data hooks (movies, shows, credits, search, scores...)
 │   ├── pages/               # Home, movies, shows, artists, details, search, 404
-│   ├── services/            # Axios clients for TMDB and OMDb
-│   ├── types/               # TypeScript types for TMDB and OMDb responses
+│   ├── services/            # Axios clients for TMDB and MDBList
+│   ├── types/               # TypeScript types for TMDB and MDBList responses
 │   ├── utils/               # Formatting and image URL helpers
 │   ├── App.tsx              # Routes and app layout
 │   ├── main.tsx             # App entry point
@@ -256,4 +267,4 @@ Coding by [Cina Golshahi](https://linktr.ee/cinagolshahi).
 - YouTube: https://www.youtube.com/@shahimovie.official
 - Email: shahimovie.official@gmail.com
 
-Movie and TV data is provided by TMDB. Ratings are provided by OMDb.
+Movie and TV data is provided by TMDB. Ratings are provided by MDBList.
