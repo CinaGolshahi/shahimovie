@@ -38,7 +38,12 @@ const MovieDetails = () => {
         <MediaDetailsLoader />
       ) : (
         <div className="-mt-20 flex flex-col gap-10">
-          <title>{movie?.title ?? "Shahi"}</title>
+          <title>
+            {movie?.title
+              ? `${movie.title} ${movie.release_date && `(${getYearFromDate(movie.release_date)})`} - ShahiMovie`
+              : "ShahiMovie"}
+          </title>
+
           <div
             style={{
               backgroundImage: `url(${getTmdbImageUrl(movie?.backdrop_path, "w200") ?? ""})`,

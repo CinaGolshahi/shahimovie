@@ -22,6 +22,10 @@ const ArtistDetails = () => {
         <MediaDetailsLoader />
       ) : (
         <div className="-mt-20 flex flex-col gap-10">
+          <title>
+            {person?.name ? `${person.name} - ShahiMovie` : "ShahiMovie"}
+          </title>
+
           <div
             style={{
               backgroundImage: `url(${getTmdbImageUrl(person?.profile_path, "w200") ?? ""})`,
