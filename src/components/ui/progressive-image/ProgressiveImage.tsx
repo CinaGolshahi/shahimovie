@@ -14,16 +14,16 @@ const ProgressiveImage = (props: IProgressiveImageProps) => {
 
   return (
     <div
-      className={`${className} group relative aspect-2/3 w-full overflow-hidden *:size-full *:object-cover`}
+      className={`${className} group relative flex aspect-2/3 w-full items-center justify-center overflow-hidden transition-all duration-300 *:size-full *:object-cover *:transition-all *:duration-300`}
     >
       <img
-        className={`${isLoad ? "scale-100 blur-none" : "scale-110 blur-3xl"} transition-all duration-300`}
+        className={`${isLoad ? "scale-100 blur-none" : "scale-110 blur-3xl"}`}
         src={placeholderSrc}
         alt={alt}
       />
 
       <img
-        className={`${className} ${isLoad ? "visible opacity-100" : "invisible opacity-0"} ${zoomOnHover && "group-hover:scale-105"} absolute inset-0 transition-all delay-75 duration-300`}
+        className={`${isLoad ? "visible opacity-100" : "invisible opacity-0"} ${zoomOnHover && "group-hover:scale-110"} absolute inset-0 will-change-transform`}
         src={src}
         alt={alt}
         onLoad={() => setIsLoad(true)}
