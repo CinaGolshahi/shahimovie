@@ -12,6 +12,7 @@ import MediaSection from "../../components/common/media-section";
 import MediaDetailsLoader from "../../components/shared/media-details-loader";
 import RattingBar from "../../components/shared/rating-bar";
 import Breadcrumb from "../../components/ui/breadcrumb";
+import ProgressiveImage from "../../components/ui/progressive-image/ProgressiveImage";
 import TabsPattern from "../../components/ui/tabs-pattern";
 import {
   CastTab,
@@ -57,9 +58,11 @@ const ShowDetails = () => {
                 <div className="flex w-full flex-col items-center gap-2 md:flex-row md:gap-4 xl:gap-8">
                   <div className="flex aspect-2/3 w-2/3 items-center justify-center rounded-3xl bg-gray-900 outline outline-gray-900 md:w-1/3 lg:w-1/4 xl:w-1/5">
                     {show?.poster_path ? (
-                      <img
+                      <ProgressiveImage
+                        placeholderSrc={`${getTmdbImageUrl(show.poster_path, "w200")}`}
                         src={`${getTmdbImageUrl(show.poster_path, "w500")}`}
-                        className="size-full rounded-3xl object-cover"
+                        alt={`${show.name}`}
+                        className="rounded-3xl"
                       />
                     ) : (
                       <ImageOff className="size-8 stroke-gray-700" />
@@ -142,13 +145,15 @@ const ShowDetails = () => {
                       <Link
                         key={artist.id}
                         to={`/artist/${artist.id}`}
-                        className="flex aspect-2/3 w-full min-w-1/3 flex-col items-center gap-1 rounded-2xl p-2 text-center text-sm transition-all delay-75 duration-300 hover:opacity-80 md:min-w-1/5 lg:min-w-1/6"
+                        className="flex aspect-2/3 w-full min-w-1/3 flex-col items-center gap-1 rounded-2xl p-2 text-center text-sm transition-all delay-75 duration-300 md:min-w-1/5 lg:min-w-1/6"
                       >
                         {artist.profile_path ? (
-                          <img
-                            src={`${getTmdbImageUrl(artist.profile_path, "w200")}`}
-                            alt=""
-                            className="aspect-square w-full rounded-full object-cover"
+                          <ProgressiveImage
+                            placeholderSrc={`${getTmdbImageUrl(artist.profile_path, "w200")}`}
+                            src={`${getTmdbImageUrl(artist.profile_path, "w500")}`}
+                            alt={`${artist.name}`}
+                            zoomOnHover={true}
+                            className="aspect-square rounded-full"
                           />
                         ) : (
                           <div className="flex aspect-square w-full items-center justify-center rounded-full bg-gray-800">

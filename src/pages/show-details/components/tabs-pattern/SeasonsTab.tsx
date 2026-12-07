@@ -1,5 +1,6 @@
 import { ImageOff, Loader2 } from "lucide-react";
 import { useState } from "react";
+import ProgressiveImage from "../../../../components/ui/progressive-image/ProgressiveImage";
 import { useSeason, useShow } from "../../../../hooks";
 import { formatDate, formatRuntime, getTmdbImageUrl } from "../../../../utils";
 import EpisodeLoader from "./EpisodeLoader";
@@ -33,11 +34,12 @@ const SeasonsTab = (props: ISeasonTab) => {
               className={`flex w-1/3 min-w-1/3 cursor-pointer flex-col items-start gap-1 transition-all duration-300 md:w-full ${selectedSeason === season.season_number ? "opacity-100 grayscale-0" : "opacity-50 grayscale-75"}`}
             >
               {season.poster_path ? (
-                <img
+                <ProgressiveImage
+                  placeholderSrc={`${getTmdbImageUrl(season.poster_path, "w200")}`}
                   src={`${getTmdbImageUrl(season.poster_path, "w500")}`}
-                  alt=""
-                  className="aspect-2/3 w-full rounded-lg object-cover"
-                  loading="lazy"
+                  alt={`${season.name}`}
+                  zoomOnHover={true}
+                  className="rounded-2xl"
                 />
               ) : (
                 <div className="flex aspect-2/3 w-full items-center justify-center rounded-lg bg-gray-900">
@@ -66,11 +68,11 @@ const SeasonsTab = (props: ISeasonTab) => {
             >
               {episode.still_path ? (
                 <div className="relative">
-                  <img
+                  <ProgressiveImage
+                    placeholderSrc={`${getTmdbImageUrl(episode.still_path, "w200")}`}
                     src={`${getTmdbImageUrl(episode.still_path, "w500")}`}
-                    alt=""
-                    className="aspect-video w-full rounded-lg bg-gray-950 object-cover"
-                    loading="lazy"
+                    alt={`${episode.name}`}
+                    className="aspect-video rounded-lg"
                   />
                   {episode.episode_type === "finale" && (
                     <span className="absolute inset-e-2 bottom-2 flex items-center gap-2 rounded-full border border-gray-50/20 bg-gray-50/10 px-2 text-sm">

@@ -18,7 +18,7 @@ const TVShowSlide = ({ show }: ITVShowSlide) => {
           <picture>
             <source
               media="(min-width: 48rem)"
-              srcSet={`${getTmdbImageUrl(show.backdrop_path, "original")}`}
+              srcSet={`${getTmdbImageUrl(show.backdrop_path, "w200")}`}
             />
 
             <img
@@ -28,9 +28,8 @@ const TVShowSlide = ({ show }: ITVShowSlide) => {
             />
           </picture>
 
-          <div className="absolute inset-0 hidden gap-6 rounded-lg bg-linear-to-b to-gray-950 transition-all duration-300 group-hover:visible group-hover:opacity-100 md:block xl:invisible xl:opacity-0 xl:backdrop-blur-lg">
-            <div className="absolute inset-x-0 top-0 flex items-center justify-end p-10"></div>
-            <div className="absolute inset-x-0 bottom-0 flex items-end gap-4 p-10 transition-all duration-300 xl:px-20 xl:pb-16 xl:group-hover:pb-20">
+          <div className="absolute inset-0 hidden gap-6 rounded-lg bg-linear-to-b to-gray-950 backdrop-blur-lg transition-all duration-300 md:block">
+            <div className="absolute inset-x-0 bottom-0 flex items-end gap-4 p-20 transition-all duration-300">
               <img
                 src={`${getTmdbImageUrl(show.poster_path, "w200")}`}
                 alt=""

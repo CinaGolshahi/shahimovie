@@ -1,6 +1,7 @@
 import { ImageOff, User2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getTmdbImageUrl } from "../../../../utils";
+import ProgressiveImage from "../../../ui/progressive-image/ProgressiveImage";
 import type { IWidePersonCardProps } from "./WidePersonCard.type";
 
 const WidePersonCard = (props: IWidePersonCardProps) => {
@@ -12,12 +13,14 @@ const WidePersonCard = (props: IWidePersonCardProps) => {
       className={`${className} group relative flex aspect-video max-h-40 w-full gap-4 rounded-2xl bg-gray-900/50 p-2 outline-2 outline-gray-900/50 transition-all delay-75 duration-300 hover:outline-blue-600`}
     >
       {person.profile_path ? (
-        <img
-          src={`${getTmdbImageUrl(person.profile_path, "w300")}`}
-          alt={`${person.name}`}
-          className="aspect-2/3 h-full rounded-xl object-cover outline outline-gray-800"
-          loading="lazy"
-        />
+        <div>
+          <ProgressiveImage
+            placeholderSrc={`${getTmdbImageUrl(person.profile_path, "w200")}`}
+            src={`${getTmdbImageUrl(person.profile_path, "w500")}`}
+            alt={`${person.name}`}
+            className="aspect-2/3 h-full rounded-xl object-cover outline outline-gray-800"
+          />
+        </div>
       ) : (
         <div className="flex aspect-2/3 h-full items-center justify-center rounded-xl bg-gray-950 object-cover">
           <ImageOff className="size-8 stroke-gray-700" />

@@ -8,13 +8,14 @@ interface IRatingBarProps {
 }
 
 const RatingBar = (props: IRatingBarProps) => {
-  const { ratings, ratingsIsLoading, className } = props;
+  const { ratings, className } = props;
 
-  if (ratingsIsLoading) {
-    return (
-      <div className="my-1 h-6 w-64 animate-pulse rounded-full bg-gray-50/10"></div>
-    );
-  }
+  const supportedRatings = ratings?.filter(
+    (item) =>
+      ["imdb", "tmdb", "tomatoes"].includes(item.source) && item.value !== null,
+  );
+
+  if (!supportedRatings?.length) return null;
 
   return (
     <div

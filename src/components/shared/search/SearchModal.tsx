@@ -35,11 +35,12 @@ const SearchModal = ({ toggleSearch }: ISearchModal) => {
           });
         }}
         onKeyDown={(event) => {
-          event.key === "Escape" &&
-            (event.preventDefault(),
+          if (event.key === "Escape") {
+            event.preventDefault();
             startTransition(() => {
               toggleSearch(false);
-            }));
+            });
+          }
         }}
         className="fixed inset-0 z-30 bg-gray-950 px-4 pt-10 md:pt-6"
       >

@@ -2,6 +2,7 @@ import { ImageOff } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { ICastMember } from "../../../../types";
 import { getTmdbImageUrl } from "../../../../utils";
+import ProgressiveImage from "../../progressive-image/ProgressiveImage";
 
 interface ICastTabProps {
   cast: ICastMember[] | undefined;
@@ -23,11 +24,12 @@ const CastTab = (props: ICastTabProps) => {
                 className="flex size-full min-w-2/5 flex-col items-center gap-1 p-2 text-center text-xs transition-all delay-75 duration-300 hover:opacity-80 md:text-sm"
               >
                 {member.profile_path ? (
-                  <img
-                    src={`${getTmdbImageUrl(member.profile_path, "w200")}`}
-                    alt={member.name}
-                    className="aspect-2/3 w-full rounded-lg object-cover"
-                    loading="lazy"
+                  <ProgressiveImage
+                    placeholderSrc={`${getTmdbImageUrl(member.profile_path, "w200")}`}
+                    src={`${getTmdbImageUrl(member.profile_path, "w500")}`}
+                    alt={`${member.name}`}
+                    zoomOnHover={true}
+                    className="rounded-2xl"
                   />
                 ) : (
                   <div className="flex aspect-2/3 w-full items-center justify-center rounded-lg bg-gray-800">

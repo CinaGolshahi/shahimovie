@@ -19,7 +19,7 @@ const MediaSection = ({ title, link, loading, media }: IMediaSection) => {
         )}
       </div>
 
-      <div className="flex gap-4 overflow-auto xl:grid xl:grid-cols-6">
+      <div className="flex gap-4 overflow-auto p-2 xl:grid xl:grid-cols-6">
         {loading ? (
           <>
             {Array.from({ length: 6 }, (_, index) => (
