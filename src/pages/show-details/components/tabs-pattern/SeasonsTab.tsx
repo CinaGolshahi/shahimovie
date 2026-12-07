@@ -103,7 +103,7 @@ const SeasonsTab = (props: ISeasonTab) => {
                   </span>
                 )}
                 {episode.runtime && (
-                  <span>{formatRuntime(episode.runtime)} min</span>
+                  <span>{formatRuntime(episode.runtime)}</span>
                 )}
                 {episode.air_date && (
                   <span>{formatDate(episode.air_date)}</span>
