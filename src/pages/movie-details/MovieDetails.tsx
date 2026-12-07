@@ -19,6 +19,7 @@ import MediaSection from "../../components/common/media-section";
 import MediaDetailsLoader from "../../components/shared/media-details-loader";
 import RattingBar from "../../components/shared/rating-bar";
 import Breadcrumb from "../../components/ui/breadcrumb";
+import ProgressiveImage from "../../components/ui/progressive-image/ProgressiveImage";
 import TabsPattern from "../../components/ui/tabs-pattern";
 import { DetailsTab } from "../../components/ui/tabs-pattern/components";
 
@@ -63,9 +64,11 @@ const MovieDetails = () => {
                 <div className="flex w-full flex-col items-center gap-2 md:flex-row md:gap-4 xl:gap-8">
                   <div className="flex aspect-2/3 w-2/3 items-center justify-center rounded-3xl bg-gray-900 outline outline-gray-900 md:w-1/3 lg:w-1/4 xl:w-1/5">
                     {movie?.poster_path ? (
-                      <img
+                      <ProgressiveImage
+                        placeholderSrc={`${getTmdbImageUrl(movie.poster_path, "w200")}`}
                         src={`${getTmdbImageUrl(movie.poster_path, "w500")}`}
-                        className="size-full rounded-3xl object-cover"
+                        alt={`${movie.title}`}
+                        className="rounded-3xl"
                       />
                     ) : (
                       <ImageOff className="size-8 stroke-gray-700" />

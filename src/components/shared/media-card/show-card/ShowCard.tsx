@@ -1,6 +1,7 @@
 import { ImageOff, Tv } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getTmdbImageUrl, getYearFromDate } from "../../../../utils";
+import ProgressiveImage from "../../../ui/progressive-image/ProgressiveImage";
 import type { ITVShowCardProps } from "./ShowCard.type";
 
 const ShowCard = (props: ITVShowCardProps) => {
@@ -13,11 +14,12 @@ const ShowCard = (props: ITVShowCardProps) => {
       className={`${className} group relative aspect-2/3 w-full overflow-hidden rounded-2xl bg-gray-900 outline-2 outline-transparent transition-all delay-75 duration-300 hover:outline-blue-600`}
     >
       {show.poster_path ? (
-        <img
+        <ProgressiveImage
+          placeholderSrc={`${getTmdbImageUrl(show.poster_path, "w200")}`}
           src={`${getTmdbImageUrl(show.poster_path, "w500")}`}
           alt={`${show.name}`}
-          className="size-full rounded-2xl object-cover transition-all delay-75 duration-300 group-hover:scale-105"
-          loading="lazy"
+          zoomOnHover={true}
+          className="rounded-2xl"
         />
       ) : (
         <div className="flex size-full items-center justify-center">
