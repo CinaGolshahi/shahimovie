@@ -14,13 +14,12 @@ const ProgressiveImage = (props: IProgressiveImageProps) => {
 
   return (
     <div
-      className={`${className} group relative aspect-2/3 w-full overflow-hidden object-cover *:size-full`}
+      className={`${className} group relative aspect-2/3 w-full overflow-hidden *:size-full *:object-cover`}
     >
       <img
-        className={`${className} ${isLoad ? "scale-100 blur-none" : "scale-110 blur-3xl"} transition-all duration-300`}
+        className={`${isLoad ? "scale-100 blur-none" : "scale-110 blur-3xl"} transition-all duration-300`}
         src={placeholderSrc}
         alt={alt}
-        loading="lazy"
       />
 
       <img

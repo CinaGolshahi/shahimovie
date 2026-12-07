@@ -2,6 +2,7 @@ import { ImageOff } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { TCombinedCast, TCombinedCrew } from "../../../../types";
 import { getTmdbImageUrl } from "../../../../utils";
+import ProgressiveImage from "../../progressive-image/ProgressiveImage";
 
 interface ICreditsTabProps {
   Credits: TCombinedCast[] | TCombinedCrew[] | undefined;
@@ -24,10 +25,12 @@ const Credits = (props: ICreditsTabProps) => {
               className="flex aspect-2/3 w-full min-w-1/3 flex-col items-center gap-1 rounded-2xl p-2 text-center text-sm transition-all delay-75 duration-300 hover:opacity-80 md:min-w-1/5 lg:min-w-1/6"
             >
               {item.poster_path ? (
-                <img
-                  src={`${getTmdbImageUrl(item.poster_path, "w200")}`}
-                  alt=""
-                  className="aspect-2/3 w-full rounded-2xl object-cover"
+                <ProgressiveImage
+                  placeholderSrc={`${getTmdbImageUrl(item.poster_path, "w200")}`}
+                  src={`${getTmdbImageUrl(item.poster_path, "w500")}`}
+                  alt={item.media_type === "movie" ? item.title : item.name}
+                  zoomOnHover={true}
+                  className="rounded-2xl"
                 />
               ) : (
                 <div className="flex aspect-2/3 w-full items-center justify-center rounded-2xl bg-gray-900">

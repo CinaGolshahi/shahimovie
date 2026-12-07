@@ -148,13 +148,15 @@ const MovieDetails = () => {
                       <Link
                         key={artist.id}
                         to={`/artist/${artist.id}`}
-                        className="flex aspect-2/3 w-full min-w-1/3 flex-col items-center gap-1 rounded-2xl p-2 text-center text-sm transition-all delay-75 duration-300 hover:opacity-80 md:min-w-1/5 lg:min-w-1/6"
+                        className="flex aspect-2/3 w-full min-w-1/3 flex-col items-center gap-1 rounded-2xl p-2 text-center text-sm transition-all delay-75 duration-300 md:min-w-1/5 lg:min-w-1/6"
                       >
                         {artist.profile_path ? (
-                          <img
-                            src={`${getTmdbImageUrl(artist.profile_path, "w200")}`}
-                            alt=""
-                            className="aspect-square w-full rounded-full object-cover"
+                          <ProgressiveImage
+                            placeholderSrc={`${getTmdbImageUrl(artist.profile_path, "w200")}`}
+                            src={`${getTmdbImageUrl(artist.profile_path, "w500")}`}
+                            alt={`${artist.name}`}
+                            zoomOnHover={true}
+                            className="aspect-square rounded-full"
                           />
                         ) : (
                           <div className="flex aspect-square w-full items-center justify-center rounded-full bg-gray-800">
