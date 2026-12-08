@@ -19,7 +19,7 @@ const ArtistDetails = () => {
 
   return (
     <>
-      {!personIsLoading || personCombinedCreditsCastIsLoading ? (
+      {personIsLoading || personCombinedCreditsCastIsLoading ? (
         <ArtistDetailsLoader />
       ) : (
         <div className="-mt-20 flex flex-col gap-10">
