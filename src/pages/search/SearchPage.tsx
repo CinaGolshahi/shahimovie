@@ -1,6 +1,8 @@
 import { useParams } from "react-router-dom";
-import { MediaCardLoader } from "../../components/shared/media-card";
-import { WideMediaCard } from "../../components/shared/wide-media-card";
+import {
+  WideMediaCard,
+  WideMediaCardLoader,
+} from "../../components/shared/wide-media-card";
 import Breadcrumb from "../../components/ui/breadcrumb";
 import { useSearch } from "../../hooks";
 
@@ -26,8 +28,8 @@ const SearchPage = () => {
       />
       {searchResultsIsLoading && searchResults.length === 0 ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          {Array.from({ length: 10 }, (_, index) => (
-            <MediaCardLoader key={index} />
+          {Array.from({ length: 16 }, (_, index) => (
+            <WideMediaCardLoader key={index} />
           ))}
         </div>
       ) : (

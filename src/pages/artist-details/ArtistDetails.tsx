@@ -1,6 +1,6 @@
 import { ImageOff } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import MediaDetailsLoader from "../../components/shared/media-details-loader";
+import ArtistDetailsLoader from "../../components/shared/artist-details-loader";
 import Breadcrumb from "../../components/ui/breadcrumb";
 import ProgressiveImage from "../../components/ui/progressive-image/ProgressiveImage";
 import TabsPattern from "../../components/ui/tabs-pattern";
@@ -19,12 +19,12 @@ const ArtistDetails = () => {
 
   return (
     <>
-      {personIsLoading || personCombinedCreditsCastIsLoading ? (
-        <MediaDetailsLoader />
+      {!personIsLoading || personCombinedCreditsCastIsLoading ? (
+        <ArtistDetailsLoader />
       ) : (
         <div className="-mt-20 flex flex-col gap-10">
           <title>
-            {person?.name ? `${person.name} - Shahiperson` : "Shahiperson"}
+            {person?.name ? `${person.name} - ShahiMovie` : "ShahiMovie"}
           </title>
 
           <div
