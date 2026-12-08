@@ -102,7 +102,7 @@ const MovieDetails = () => {
                             <span>{getYearFromDate(movie?.release_date)}</span>
                           )}
 
-                          {movie?.runtime && (
+                          {!!movie?.runtime && (
                             <span className="relative flex items-center before:absolute before:-inset-s-4 before:size-1.5 before:rounded-full before:bg-gray-400">
                               {formatRuntime(movie.runtime)}
                             </span>
