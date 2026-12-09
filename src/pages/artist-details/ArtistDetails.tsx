@@ -1,4 +1,5 @@
-import { ImageOff } from "lucide-react";
+import { ChevronRight, ImageOff } from "lucide-react";
+import { startTransition, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import ArtistDetailsLoader from "../../components/shared/artist-details-loader";
 import Breadcrumb from "../../components/ui/breadcrumb";
@@ -7,6 +8,7 @@ import TabsPattern from "../../components/ui/tabs-pattern";
 import { CreditsTab } from "../../components/ui/tabs-pattern/components";
 import { usePerson, usePersonCombinedCredits } from "../../hooks";
 import { formatDate, getAge, getTmdbImageUrl } from "../../utils";
+import OverviewModal from "./components";
 
 const ArtistDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -16,6 +18,12 @@ const ArtistDetails = () => {
     personCombinedCreditsCrew,
     personCombinedCreditsCastIsLoading,
   } = usePersonCombinedCredits({ id: id ?? "" });
+
+  const [overviewModalIsOpen, setOverviewModalIsOpen] = useState(false);
+
+  const overviewModalHandler = () => {
+    startTransition(() => setOverviewModalIsOpen((prev) => !prev));
+  };
 
   return (
     <>
@@ -86,9 +94,24 @@ const ArtistDetails = () => {
                       </div>
 
                       {person?.biography && (
-                        <span className="line-clamp-10 text-gray-200">
+                        <span className="line-clamp-6 text-gray-200">
                           {person.biography}
                         </span>
+                      )}
+
+                      <button
+                        onClick={overviewModalHandler}
+                        className="mt-2 flex cursor-pointer items-center gap-1 rounded-full bg-gray-50/10 py-1 ps-3 pe-2 outline outline-gray-50/20 transition-all delay-75 duration-300 hover:bg-gray-50/15"
+                      >
+                        <span>See More</span>
+                        <ChevronRight className="size-4" />
+                      </button>
+
+                      {overviewModalIsOpen && (
+                        <OverviewModal
+                          setOverviewModalIsOpen={setOverviewModalIsOpen}
+                          artist={person}
+                        />
                       )}
                     </div>
                   </div>
