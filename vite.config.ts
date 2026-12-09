@@ -12,8 +12,8 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       manifest: {
-        name: "ShahiMovie",
-        short_name: "Shahi",
+        name: "ShahiMovie - Movies & TV Shows",
+        short_name: "ShahiMovie",
         description:
           "Your gateway to your favorite movies and shows, anytime, anywhere.",
         theme_color: "#030712",
