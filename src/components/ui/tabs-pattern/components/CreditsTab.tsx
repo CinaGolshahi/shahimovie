@@ -16,7 +16,7 @@ const Credits = (props: ICreditsTabProps) => {
               array.findIndex((other) => other.id === item.id) === index,
           )
           .map((item) => (
-            <MediaCard media={item} />
+            <MediaCard media={item} className="min-w-5/12" />
           ))}
       </div>
     </>

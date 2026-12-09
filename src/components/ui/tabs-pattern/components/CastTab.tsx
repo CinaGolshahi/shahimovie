@@ -15,7 +15,11 @@ const CastTab = (props: ICastTabProps) => {
         <>
           <div className="flex gap-4 overflow-auto p-2 md:grid md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
             {cast?.map((member) => (
-              <PersonCard person={member} subtitle={member.character} />
+              <PersonCard
+                person={member}
+                subtitle={member.character}
+                className="min-w-5/12"
+              />
             ))}
           </div>
         </>
