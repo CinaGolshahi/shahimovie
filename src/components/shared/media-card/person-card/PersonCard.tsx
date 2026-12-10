@@ -5,7 +5,7 @@ import ProgressiveImage from "../../../ui/progressive-image/ProgressiveImage";
 import type { IPersonCardProps } from "./PersonCard.type";
 
 const PersonCard = (props: IPersonCardProps) => {
-  const { person, className } = props;
+  const { person, subtitle, className } = props;
 
   return (
     <Link
@@ -27,8 +27,9 @@ const PersonCard = (props: IPersonCardProps) => {
         </div>
       )}
 
-      <div className="absolute inset-0 bottom-0 flex items-end justify-between bg-linear-to-b px-3 pb-2 text-gray-50 transition-all duration-300">
-        <span className="text-xl font-bold">{person.name}</span>
+      <div className="absolute inset-0 bottom-0 flex flex-col justify-end gap-1 bg-linear-to-b to-gray-950 px-3 pb-2 text-gray-50 transition-all duration-300 group-hover:pb-0 group-hover:opacity-0">
+        <span className="text-sm font-bold">{person.name}</span>
+        <span className="text-xs text-gray-300">{subtitle}</span>
       </div>
     </Link>
   );

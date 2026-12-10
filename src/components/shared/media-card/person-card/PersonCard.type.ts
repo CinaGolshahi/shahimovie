@@ -1,7 +1,8 @@
-import type { IPersonSummary } from "../../../../types";
+import type { ICastMember, IPersonSummary } from "../../../../types";
 
 interface IPersonCardProps {
-  person: IPersonSummary;
+  person: IPersonSummary | ICastMember;
+  subtitle?: string;
   className?: string;
 }
 export type { IPersonCardProps };

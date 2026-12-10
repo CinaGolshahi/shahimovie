@@ -36,7 +36,7 @@ const HeroSlider = () => {
           {trending?.slice(0, 10).map((item) => (
             <SwiperSlide
               key={item.id}
-              className="size-full rounded-lg bg-gray-800"
+              className="size-full overflow-hidden rounded-xl border-2 border-transparent bg-gray-800"
             >
               {item.media_type === "movie" && <MovieSlide movie={item} />}
               {item.media_type === "tv" && <TVShowSlide show={item} />}
