@@ -31,4 +31,13 @@ export interface ISpokenLanguage {
 export interface IExternalIds {
   id: number;
   imdb_id: string;
+  freebase_mid: string | null;
+  freebase_id: string | null;
+  tvrage_id: string | null;
+  wikidata_id: string | null;
+  facebook_id: string | null;
+  instagram_id: string | null;
+  tiktok_id: string | null;
+  twitter_id: string | null;
+  youtube_id: string | null;
 }
