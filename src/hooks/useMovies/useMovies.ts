@@ -9,7 +9,7 @@ export type MoviesSortBy = `${MovieSortField}.${SortDirection}`;
 
 interface IUseMoviesParams {
   sortBy?: MoviesSortBy;
-  page: number;
+  page?: number;
 }
 
 const fetchMovies = async ({ sortBy, page }: IUseMoviesParams) => {

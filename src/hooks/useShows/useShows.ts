@@ -9,7 +9,7 @@ export type TVSortBy = `${TvSortField}.${SortDirection}`;
 
 interface IUseDiscoverShowsOptions {
   sortBy?: TVSortBy;
-  page: number;
+  page?: number;
 }
 
 const fetchShows = async ({ sortBy, page }: IUseDiscoverShowsOptions) => {
