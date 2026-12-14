@@ -6,18 +6,13 @@ import Breadcrumb from "../../components/ui/breadcrumb";
 import ProgressiveImage from "../../components/ui/progressive-image/ProgressiveImage";
 import TabsPattern from "../../components/ui/tabs-pattern";
 import { CreditsTab } from "../../components/ui/tabs-pattern/components";
-import { usePerson, usePersonCombinedCredits } from "../../hooks";
+import { usePerson } from "../../hooks";
 import { formatDate, getAge, getTmdbImageUrl } from "../../utils";
 import OverviewModal from "./components";
 
 const ArtistDetails = () => {
   const { id } = useParams<{ id: string }>();
-  const { person, personIsLoading } = usePerson({ id: id ?? "" });
-  const {
-    personCombinedCreditsCast,
-    personCombinedCreditsCrew,
-    personCombinedCreditsCastIsLoading,
-  } = usePersonCombinedCredits({ id: id ?? "" });
+  const { person, filmography, credits, personIsLoading } = usePerson(id);
 
   const [overviewModalIsOpen, setOverviewModalIsOpen] = useState(false);
 
@@ -27,7 +22,7 @@ const ArtistDetails = () => {
 
   return (
     <>
-      {personIsLoading || personCombinedCreditsCastIsLoading ? (
+      {personIsLoading ? (
         <ArtistDetailsLoader />
       ) : (
         <div className="-mt-20 flex flex-col gap-10">
@@ -123,7 +118,7 @@ const ArtistDetails = () => {
                   </p>
                   <div className="flex grid-cols-8 items-stretch gap-4 overflow-auto xl:grid">
                     {person?.known_for_department === "Acting"
-                      ? personCombinedCreditsCast
+                      ? filmography
                           ?.toSorted((a, b) => b.vote_count - a.vote_count)
                           .filter(
                             (item, index, array) =>
@@ -165,7 +160,7 @@ const ArtistDetails = () => {
                               </span>
                             </Link>
                           ))
-                      : personCombinedCreditsCrew
+                      : credits
                           ?.toSorted((a, b) => b.vote_count - a.vote_count)
                           .filter(
                             (item, index, array) =>
@@ -215,8 +210,8 @@ const ArtistDetails = () => {
                   <CreditsTab
                     Credits={
                       person?.known_for_department === "Acting"
-                        ? personCombinedCreditsCast
-                        : personCombinedCreditsCrew
+                        ? filmography
+                        : credits
                     }
                   />
                 ),

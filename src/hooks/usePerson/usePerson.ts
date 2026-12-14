@@ -1,33 +1,42 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import tmdbApi from "../../services/tmdb";
-import type { IPerson } from "../../types";
+import type { IPersonWithExtras } from "../../types";
 import getErrorMessage from "../../utils/get-error-message";
 
-interface IUsePerson {
-  id: string;
-}
+const fetchPerson = async (id: string) => {
+  const response = await tmdbApi.get<IPersonWithExtras>(`/person/${id}`, {
+    params: {
+      append_to_response: "combined_credits,images,external_ids",
+    },
+  });
 
-const usePerson = (props: IUsePerson) => {
-  const { id } = props;
-  const [person, setPerson] = useState<IPerson>();
-  const [personIsLoading, setPersonIsLoading] = useState(true);
-  const [personError, setPersonError] = useState<string | null>(null);
+  const { combined_credits, images, external_ids, ...personData } =
+    response.data;
 
-  useEffect(() => {
-    const fetchPersonById = async () => {
-      setPersonIsLoading(true);
-      try {
-        const response = await tmdbApi.get(`/person/${id}`);
-        setPerson(response.data);
-      } catch (error) {
-        setPersonError(getErrorMessage(error));
-      } finally {
-        setPersonIsLoading(false);
-      }
-    };
-    fetchPersonById();
-  }, [id]);
-  return { person, personIsLoading, personError };
+  return {
+    personData,
+    images,
+    external_ids,
+    combined_credits,
+  };
+};
+
+const usePerson = (id: string | undefined) => {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["person", id],
+    queryFn: () => fetchPerson(id ?? ""),
+    enabled: !!id,
+  });
+
+  return {
+    person: data?.personData,
+    filmography: data?.combined_credits.cast,
+    credits: data?.combined_credits.crew,
+    images: data?.images,
+    externalIds: data?.external_ids,
+    personIsLoading: isLoading,
+    personError: error ? getErrorMessage(error) : null,
+  };
 };
 
 export default usePerson;
