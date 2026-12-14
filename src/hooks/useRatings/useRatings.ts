@@ -1,38 +1,32 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import mdbListApi from "../../services/mdblist";
-import type { IMDBMediaDetails, IMDBMediaRating } from "../../types";
+import type { IMDBMediaDetails } from "../../types";
 import getErrorMessage from "../../utils/get-error-message";
 
-interface IUseScore {
+interface IUseRating {
   type: "movie" | "show";
   tmdbId: string | undefined;
 }
 
-const useRatings = ({ tmdbId, type }: IUseScore) => {
-  const [ratings, setRatings] = useState<IMDBMediaRating[]>([]);
-  const [ratingsIsLoading, setRatingsIsLoading] = useState(true);
-  const [ratingsError, setRatingsError] = useState<string | null>(null);
+const fetchRatings = async ({ tmdbId, type }: IUseRating) => {
+  const response = await mdbListApi.get<IMDBMediaDetails>(
+    `/tmdb/${type}/${tmdbId}`,
+  );
 
-  useEffect(() => {
-    const fetchRatings = async () => {
-      setRatingsIsLoading(true);
-      setRatingsError(null);
-      try {
-        const response = await mdbListApi.get<IMDBMediaDetails>(
-          `/tmdb/${type}/${tmdbId}`,
-        );
-        setRatings(response.data.ratings);
-      } catch (error) {
-        setRatingsError(getErrorMessage(error));
-      } finally {
-        setRatingsIsLoading(false);
-      }
-    };
+  return response;
+};
 
-    fetchRatings();
-  }, [tmdbId, type]);
+const useRatings = ({ tmdbId, type }: IUseRating) => {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["rating", tmdbId, type],
+    queryFn: () => fetchRatings({ tmdbId, type }),
+  });
 
-  return { ratings, ratingsIsLoading, ratingsError };
+  return {
+    ratings: data?.data.ratings,
+    ratingsIsLoading: isLoading,
+    ratingsError: error ? getErrorMessage(error) : null,
+  };
 };
 
 export default useRatings;
