@@ -1,7 +1,5 @@
-import {
-  WideMediaCard,
-  WideMediaCardLoader,
-} from "../../components/shared/wide-media-card";
+import { MediaCardLoader } from "../../components/shared/media-card";
+import PersonCard from "../../components/shared/media-card/person-card";
 import Breadcrumb from "../../components/ui/breadcrumb";
 import { usePopularPeople } from "../../hooks";
 
@@ -20,16 +18,24 @@ const ArtistsPage = () => {
         items={[{ label: "Home", link: "/" }, { label: "Artists" }]}
       />
       {popularPeopleIsLoading && popularPeople.length === 0 ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-2 xl:grid-cols-5">
           {Array.from({ length: 16 }, (_, index) => (
-            <WideMediaCardLoader key={index} />
+            <MediaCardLoader key={index} />
           ))}
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-2 xl:grid-cols-5">
             {popularPeople.map((person) => (
-              <WideMediaCard key={person.id} media={person} />
+              <PersonCard
+                key={person.id}
+                person={person}
+                subtitle={`${person.known_for.map((item) =>
+                  item.media_type === "movie"
+                    ? ` ${item.title}`
+                    : ` ${item.name}`,
+                )}`}
+              />
             ))}
           </div>
           {hasMorePopularPeople && (

@@ -1,4 +1,5 @@
-import { MediaCard, MediaCardLoader } from "../../components/shared/media-card";
+import { MediaCardLoader } from "../../components/shared/media-card";
+import MovieCard from "../../components/shared/media-card/movie-card";
 import Breadcrumb from "../../components/ui/breadcrumb";
 import { useMovies } from "../../hooks";
 
@@ -21,7 +22,7 @@ const MoviesPage = () => {
         <>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-2 xl:grid-cols-5">
             {movies.map((movie) => (
-              <MediaCard key={movie.id} media={movie} />
+              <MovieCard key={movie.id} movie={movie} />
             ))}
           </div>
           {hasMoreMovies && (
