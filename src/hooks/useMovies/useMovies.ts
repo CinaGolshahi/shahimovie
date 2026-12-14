@@ -1,75 +1,59 @@
-import { useEffect, useState } from "react";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import tmdbApi from "../../services/tmdb";
-import type {
-  IMediaSummary,
-  IMovieSummary,
-  IPaginatedResponse,
-} from "../../types";
+import type { IMovieSummary, IPaginatedResponse } from "../../types";
 import getErrorMessage from "../../utils/get-error-message";
 
 type MovieSortField = "popularity" | "primary_release_date" | "title";
 type SortDirection = "asc" | "desc";
+export type MoviesSortBy = `${MovieSortField}.${SortDirection}`;
 
-interface IUseDiscoverMoviesOptions {
-  sortBy?: `${MovieSortField}.${SortDirection}`;
+interface IUseMoviesParams {
+  sortBy?: MoviesSortBy;
+  page: number;
 }
 
-const useMovies = (props: IUseDiscoverMoviesOptions) => {
-  const { sortBy = "popularity.desc" } = props;
+const fetchMovies = async ({ sortBy, page }: IUseMoviesParams) => {
+  const response = await tmdbApi.get<IPaginatedResponse<IMovieSummary>>(
+    "/discover/movie",
+    {
+      params: {
+        sort_by: sortBy,
+        "primary_release_date.lte": new Date(),
+        page,
+      },
+    },
+  );
 
-  const [movies, setMovies] = useState<IMediaSummary[]>([]);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [moviesIsLoading, setMoviesIsLoading] = useState(true);
-  const [moviesError, setMoviesError] = useState<string | null>(null);
+  const moviesWithType = response.data.results.map((movie) => ({
+    ...movie,
+    media_type: "movie" as const,
+  }));
 
-  useEffect(() => {
-    const fetchMovies = async () => {
-      setMoviesIsLoading(true);
-      setMoviesError(null);
-      try {
-        const response = await tmdbApi.get<IPaginatedResponse<IMovieSummary>>(
-          "/discover/movie",
-          {
-            params: {
-              sort_by: sortBy,
-              "primary_release_date.lte": new Date()
-                .toISOString()
-                .split("T")[0],
-              page,
-            },
-          },
-        );
+  return { ...response.data, results: moviesWithType };
+};
 
-        const moviesWithType = response.data.results.map((movie) => ({
-          ...movie,
-          media_type: "movie" as const,
-        }));
-
-        setMovies((prev) => [...prev, ...moviesWithType]);
-        setTotalPages(response.data.total_pages);
-      } catch (error) {
-        setMoviesError(getErrorMessage(error));
-      } finally {
-        setMoviesIsLoading(false);
-      }
-    };
-
-    fetchMovies();
-  }, [page, sortBy]);
-
-  const loadMoreMovies = () => {
-    setPage((prev) => prev + 1);
-  };
-
-  const hasMoreMovies = page < totalPages;
+const useMovies = ({ sortBy }: IUseMoviesParams) => {
+  const {
+    data,
+    isLoading,
+    isFetchingNextPage,
+    error,
+    fetchNextPage,
+    hasNextPage,
+  } = useInfiniteQuery({
+    queryKey: ["movies", sortBy],
+    queryFn: ({ pageParam }) => fetchMovies({ sortBy, page: pageParam }),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) =>
+      lastPage.page < lastPage.total_pages ? lastPage.page + 1 : undefined,
+  });
 
   return {
-    movies,
-    moviesIsLoading,
-    moviesError,
-    loadMoreMovies,
-    hasMoreMovies,
+    movies: data?.pages.flatMap((page) => page.results) ?? [],
+    moviesIsLoading: isLoading || isFetchingNextPage,
+    moviesError: error ? getErrorMessage(error) : null,
+    loadMoreMovies: () => fetchNextPage(),
+    hasMoreMovies: hasNextPage,
   };
 };
 
