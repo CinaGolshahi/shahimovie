@@ -18,7 +18,10 @@ body {
 }
 
 .navbar-item {
-  @apply flex items-center gap-1 rounded-full px-3 py-2 transition-all delay-75 duration-300 select-none hover:bg-gray-50/10;
+  @apply relative flex items-center justify-center rounded-full px-3 py-2 text-gray-400 transition-all delay-75 duration-300 select-none after:absolute after:bottom-0 after:h-1 after:w-0 after:rounded-full after:bg-blue-600 after:transition-all after:duration-300 hover:bg-gray-50/5;
+}
+.navbar-item_active {
+  @apply text-gray-50 after:w-5;
 }
 
 .btn-sm {
