@@ -1,3 +1,4 @@
+import InfiniteScroll from "../../components/common/infinite-scroll";
 import { MediaCardLoader } from "../../components/shared/media-card";
 import PersonCard from "../../components/shared/media-card/person-card";
 import Breadcrumb from "../../components/ui/breadcrumb";
@@ -38,15 +39,12 @@ const ArtistsPage = () => {
               />
             ))}
           </div>
-          {hasMorePopularPeople && (
-            <button
-              onClick={loadMorePopularPeople}
-              disabled={popularPeopleIsLoading}
-              className="w-full cursor-pointer rounded-xl bg-blue-600 py-3 disabled:cursor-not-allowed disabled:bg-blue-900"
-            >
-              {popularPeopleIsLoading ? "Loading..." : "See More"}
-            </button>
-          )}
+
+          <InfiniteScroll
+            hasMore={hasMorePopularPeople}
+            isLoading={popularPeopleIsLoading}
+            onLoadMore={loadMorePopularPeople}
+          />
         </>
       )}
     </div>

@@ -1,3 +1,4 @@
+import InfiniteScroll from "../../components/common/infinite-scroll";
 import { MediaCardLoader } from "../../components/shared/media-card";
 import ShowCard from "../../components/shared/media-card/show-card";
 import Breadcrumb from "../../components/ui/breadcrumb";
@@ -23,15 +24,12 @@ const ShowsPage = () => {
               <ShowCard key={show.id} show={show} />
             ))}
           </div>
-          {hasMoreShows && (
-            <button
-              onClick={loadMoreShows}
-              disabled={showsIsLoading}
-              className="w-full cursor-pointer rounded-xl bg-blue-600 py-3 disabled:cursor-not-allowed disabled:bg-blue-900"
-            >
-              {showsIsLoading ? "Loading..." : "See More"}
-            </button>
-          )}
+
+          <InfiniteScroll
+            hasMore={hasMoreShows}
+            isLoading={showsIsLoading}
+            onLoadMore={loadMoreShows}
+          />
         </>
       )}
     </div>
