@@ -13,13 +13,13 @@ const MovieSlide = ({ movie }: IMovieSlide) => {
     <Link to={`/movie/${movie.id}`}>
       {movie.backdrop_path && movie.poster_path ? (
         <div className="relative size-full">
-          <img
+          <ProgressiveImage
             src={`${getTmdbImageUrl(movie.backdrop_path, "w200")}`}
             alt={`${movie.title} (${getYearFromDate(movie.release_date)})`}
-            className="hidden size-full object-cover blur-lg sm:block"
+            className="hidden size-full sm:block"
           />
 
-          <div className="absolute inset-0 flex items-end gap-6 bg-linear-to-bl to-gray-950 sm:p-20">
+          <div className="absolute inset-0 flex items-end gap-6 bg-linear-to-bl to-gray-950 backdrop-blur-lg sm:p-20">
             <ProgressiveImage
               alt={`${movie.title} (${getYearFromDate(movie.release_date)})`}
               placeholderSrc={`${getTmdbImageUrl(movie.poster_path, "w200")}`}
