@@ -24,6 +24,13 @@ body {
   @apply text-gray-50 after:w-5;
 }
 
+.mobile-navbar-item {
+  @apply relative flex h-14 w-full flex-col items-center justify-center gap-1 rounded-full text-xs text-gray-300 transition-all duration-300 before:absolute before:inset-4 before:-z-10 before:rounded-full before:transition-all before:duration-300 *:first:size-5;
+}
+.mobile-navbar-item_active {
+  @apply text-gray-50 before:inset-0 before:bg-blue-600;
+}
+
 .btn-sm {
   @apply px-2 py-1 text-sm;
 }
