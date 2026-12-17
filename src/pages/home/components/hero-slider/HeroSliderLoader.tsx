@@ -8,13 +8,14 @@ const HeroSliderLoader = () => {
     <Swiper
       effect={"cards"}
       modules={[EffectCards]}
+      loop={true}
       allowTouchMove={false}
       simulateTouch={false}
       keyboard={false}
       mousewheel={false}
       className="pointer-events-none aspect-2/3 w-2/3 md:aspect-video md:w-4/5 xl:w-2/3"
     >
-      {Array.from({ length: 3 }, (_, index) => (
+      {Array.from({ length: 10 }, (_, index) => (
         <SwiperSlide
           key={index}
           className="size-full animate-pulse rounded-lg bg-gray-900"
