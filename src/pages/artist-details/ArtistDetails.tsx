@@ -112,11 +112,11 @@ const ArtistDetails = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-4 pt-0 xl:pt-8">
+                <div className="flex flex-col gap-4 pt-0 xl:pt-4">
                   <p className="relative flex items-center ps-8 text-xl font-bold before:absolute before:inset-s-0 before:h-2 before:w-6 before:rounded-full before:bg-blue-600">
                     Known for
                   </p>
-                  <div className="flex grid-cols-8 items-stretch gap-4 overflow-auto xl:grid">
+                  <div className="flex grid-cols-8 gap-4 overflow-auto xl:grid">
                     {person?.known_for_department === "Acting"
                       ? filmography
                           ?.toSorted((a, b) => b.vote_count - a.vote_count)
@@ -131,7 +131,7 @@ const ArtistDetails = () => {
                             <Link
                               key={item.id}
                               to={`/${item.media_type === "movie" ? "movie" : "show"}/${item.id}`}
-                              className="flex aspect-2/3 w-full min-w-1/3 flex-col items-center gap-1 rounded-2xl p-2 text-center text-sm transition-all delay-75 duration-300 md:min-w-1/5 lg:min-w-1/6"
+                              className="flex aspect-2/3 w-full min-w-1/3 flex-col items-center gap-1 rounded-2xl text-center text-sm transition-all delay-75 duration-300 md:min-w-1/5 lg:min-w-1/6"
                             >
                               {item.poster_path ? (
                                 <ProgressiveImage
