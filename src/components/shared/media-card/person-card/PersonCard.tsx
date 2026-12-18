@@ -29,7 +29,7 @@ const PersonCard = (props: IPersonCardProps) => {
 
       <div className="absolute inset-0 bottom-0 flex flex-col justify-end gap-1 bg-linear-to-b to-gray-950 px-3 pb-2 text-gray-50 transition-all duration-300 group-hover:pb-0 group-hover:opacity-0">
         <span className="text-sm font-bold">{person.name}</span>
-        <span className="text-xs text-gray-300">{subtitle}</span>
+        <span className="line-clamp-1 text-xs text-gray-300">{subtitle}</span>
       </div>
     </Link>
   );

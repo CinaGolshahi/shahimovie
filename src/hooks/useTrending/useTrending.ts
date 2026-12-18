@@ -1,31 +1,28 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import tmdbApi from "../../services/tmdb";
 import type { IMediaSummary, IPaginatedResponse } from "../../types";
 import getErrorMessage from "../../utils/get-error-message";
 
-const useTrending = (type: "week" | "day") => {
-  const [trending, setTrending] = useState<IMediaSummary[]>([]);
-  const [trendingIsLoading, setTrendingIsLoading] = useState(true);
-  const [trendingError, setTrendingError] = useState<string | null>(null);
+type TTrendingType = "week" | "day";
 
-  useEffect(() => {
-    const fetchTrending = async () => {
-      setTrendingIsLoading(true);
-      setTrendingError(null);
-      try {
-        const response = await tmdbApi.get<IPaginatedResponse<IMediaSummary>>(
-          `/trending/all/${type}`,
-        );
-        setTrending(response.data.results);
-      } catch (error) {
-        setTrendingError(getErrorMessage(error));
-      } finally {
-        setTrendingIsLoading(false);
-      }
-    };
+const fetchTrending = async (type: TTrendingType) => {
+  const response = await tmdbApi.get<IPaginatedResponse<IMediaSummary>>(
+    `/trending/all/${type}`,
+  );
+  return response.data.results;
+};
 
-    fetchTrending();
-  }, [type]);
+const useTrending = (type: TTrendingType) => {
+  const {
+    data: trending = [],
+    isLoading: trendingIsLoading,
+    error,
+  } = useQuery({
+    queryKey: ["trending", type],
+    queryFn: () => fetchTrending(type),
+  });
+
+  const trendingError = error ? getErrorMessage(error) : null;
 
   return { trending, trendingIsLoading, trendingError };
 };

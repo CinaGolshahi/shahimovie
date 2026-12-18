@@ -1,4 +1,6 @@
-import { MediaCard, MediaCardLoader } from "../../components/shared/media-card";
+import InfiniteScroll from "../../components/common/infinite-scroll";
+import { MediaCardLoader } from "../../components/shared/media-card";
+import ShowCard from "../../components/shared/media-card/show-card";
 import Breadcrumb from "../../components/ui/breadcrumb";
 import { useShows } from "../../hooks";
 
@@ -19,18 +21,15 @@ const ShowsPage = () => {
         <>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-2 xl:grid-cols-5">
             {shows.map((show) => (
-              <MediaCard key={show.id} media={show} />
+              <ShowCard key={show.id} show={show} />
             ))}
           </div>
-          {hasMoreShows && (
-            <button
-              onClick={loadMoreShows}
-              disabled={showsIsLoading}
-              className="w-full cursor-pointer rounded-xl bg-blue-600 py-3 disabled:cursor-not-allowed disabled:bg-blue-900"
-            >
-              {showsIsLoading ? "Loading..." : "See More"}
-            </button>
-          )}
+
+          <InfiniteScroll
+            hasMore={hasMoreShows}
+            isLoading={showsIsLoading}
+            onLoadMore={loadMoreShows}
+          />
         </>
       )}
     </div>

@@ -25,6 +25,22 @@ export interface IPersonSummary extends IPersonBase {
   known_for: TKnownFor[];
 }
 
+export interface IProfileImage {
+  aspect_ratio: number;
+  height: number;
+  iso_3166_1: string | null;
+  iso_639_1: string | null;
+  file_path: string;
+  vote_average: number;
+  vote_count: number;
+  width: number;
+}
+
+export interface IProfileImagesResponse {
+  id: number;
+  profiles: IProfileImage[];
+}
+
 export type TKnownFor = IKnownForMovie | IKnownForTV;
 
 export interface IPersonCombinedCredits {
@@ -60,3 +76,9 @@ export interface ICombinedCrewTV extends IKnownForTV {
 
 export type TCombinedCast = ICombinedCastMovie | ICombinedCastTV;
 export type TCombinedCrew = ICombinedCrewMovie | ICombinedCrewTV;
+
+export type IPersonWithExtras = IPerson & {
+  combined_credits: IPersonCombinedCredits;
+  external_ids: import("./common").IExternalIds;
+  images: IProfileImagesResponse;
+};

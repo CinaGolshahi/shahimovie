@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import tmdbApi from "../../services/tmdb";
 import type { ISeasonDetails } from "../../types";
 import getErrorMessage from "../../utils/get-error-message";
@@ -8,31 +8,29 @@ interface IUseSeason {
   seasonNumber: number;
 }
 
-const useSeason = (props: IUseSeason) => {
-  const { id, seasonNumber } = props;
-  const [season, setSeason] = useState<ISeasonDetails>();
-  const [seasonIsLoading, setSeasonIsLoading] = useState(true);
-  const [seasonError, setSeasonError] = useState<string | null>(null);
+const fetchSeason = async ({ id, seasonNumber }: IUseSeason) => {
+  const response = await tmdbApi.get<ISeasonDetails>(
+    `/tv/${id}/season/${seasonNumber}`,
+  );
 
-  useEffect(() => {
-    const fetchSeason = async () => {
-      setSeasonIsLoading(true);
-      setSeasonError(null);
-      try {
-        const response = await tmdbApi.get(`/tv/${id}/season/${seasonNumber}`);
-        setSeason(response.data);
-        setSeasonIsLoading(false);
-      } catch (error) {
-        setSeasonError(getErrorMessage(error));
-      } finally {
-        setSeasonIsLoading(false);
-      }
-    };
+  return response.data;
+};
 
-    fetchSeason();
-  }, [id, seasonNumber]);
+const useSeason = ({ id, seasonNumber }: IUseSeason) => {
+  const {
+    data: season,
+    isLoading,
+    error,
+  } = useQuery({
+    queryKey: ["season", id, seasonNumber],
+    queryFn: () => fetchSeason({ id, seasonNumber }),
+  });
 
-  return { season, seasonIsLoading, seasonError };
+  return {
+    season,
+    seasonIsLoading: isLoading,
+    seasonError: error ? getErrorMessage(error) : null,
+  };
 };
 
 export default useSeason;

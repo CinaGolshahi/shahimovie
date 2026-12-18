@@ -13,13 +13,13 @@ const TVShowSlide = ({ show }: ITVShowSlide) => {
     <Link to={`/show/${show.id}`}>
       {show.backdrop_path && show.poster_path ? (
         <div className="relative size-full">
-          <img
+          <ProgressiveImage
             src={`${getTmdbImageUrl(show.backdrop_path, "w200")}`}
             alt={show.name}
-            className="size-full object-cover blur-lg"
+            className="hidden size-full sm:block"
           />
 
-          <div className="absolute inset-0 flex items-end gap-6 bg-linear-to-bl to-gray-950 sm:p-20">
+          <div className="absolute inset-0 flex items-end gap-6 bg-linear-to-bl to-gray-950 backdrop-blur-lg sm:p-20">
             <ProgressiveImage
               alt={show.name}
               placeholderSrc={`${getTmdbImageUrl(show.poster_path, "w200")}`}

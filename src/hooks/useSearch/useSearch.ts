@@ -1,65 +1,47 @@
-import { useEffect, useState } from "react";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import tmdbApi from "../../services/tmdb";
 import type { IMediaSummary, IPaginatedResponse } from "../../types";
 import getErrorMessage from "../../utils/get-error-message";
 
-const useSearch = (query: string | undefined | null) => {
-  const [searchResults, setSearchResults] = useState<IMediaSummary[]>([]);
-  const [page, setPage] = useState(1);
-  const [totalPage, setTotalPage] = useState(1);
-  const [searchResultsIsLoading, setSearchResultsIsLoading] = useState(true);
-  const [searchResultsError, setSearchResultsError] = useState<string | null>(
-    null,
+interface IFetchSearchParams {
+  query: string;
+  page: number;
+}
+
+const fetchSearch = async ({ query, page }: IFetchSearchParams) => {
+  const response = await tmdbApi.get<IPaginatedResponse<IMediaSummary>>(
+    "/search/multi",
+    {
+      params: { query, page },
+    },
   );
-  const [prevQuery, setPrevQuery] = useState(query);
+  return response.data;
+};
 
-  if (query !== prevQuery) {
-    setPrevQuery(query);
-    setSearchResults([]);
-    setPage(1);
-    setTotalPage(1);
-  }
-
-  useEffect(() => {
-    const fetchSearch = async () => {
-      if (!query) {
-        setSearchResultsIsLoading(false);
-        return;
-      }
-
-      setSearchResultsIsLoading(true);
-      setSearchResultsError(null);
-      try {
-        const response = await tmdbApi.get<IPaginatedResponse<IMediaSummary>>(
-          "/search/multi",
-          {
-            params: { query: `${query}`, page },
-          },
-        );
-        setSearchResults((prev) => [...prev, ...response.data.results]);
-        setTotalPage(response.data.total_pages);
-      } catch (error) {
-        setSearchResultsError(getErrorMessage(error));
-      } finally {
-        setSearchResultsIsLoading(false);
-      }
-    };
-
-    fetchSearch();
-  }, [query, page]);
-
-  const loadMoreSearchResults = () => {
-    setPage((prev) => prev + 1);
-  };
-
-  const hasMoreSearchResult = page < totalPage;
+const useSearch = (query: string | undefined | null) => {
+  const {
+    data,
+    isLoading,
+    error,
+    isFetchingNextPage,
+    hasNextPage,
+    fetchNextPage,
+  } = useInfiniteQuery({
+    queryKey: ["search", query],
+    queryFn: ({ pageParam }) =>
+      fetchSearch({ query: query ?? "", page: pageParam }),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) =>
+      lastPage.page < lastPage.total_pages ? lastPage.page + 1 : undefined,
+    enabled: !!query,
+  });
 
   return {
-    searchResults,
-    searchResultsIsLoading,
-    searchResultsError,
-    loadMoreSearchResults,
-    hasMoreSearchResult,
+    searchResults: data?.pages.flatMap((page) => page.results) ?? [],
+    searchResultsIsLoading: isLoading || isFetchingNextPage,
+    searchResultsError: error ? getErrorMessage(error) : null,
+    loadMoreSearchResults: () => fetchNextPage(),
+    hasMoreSearchResult: hasNextPage,
   };
 };
 
