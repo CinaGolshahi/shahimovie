@@ -1,7 +1,7 @@
 import { startTransition, useEffect, useState } from "react";
 import { SearchModal, SearchTrigger } from "../../shared/search";
 import Logo from "../../ui/logo";
-import MenuNavbar from "../menu-navbar/MenuNavbar";
+import MenuNavbar from "../menu-navbar";
 
 const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
@@ -24,17 +24,19 @@ const Header = () => {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-30 md:px-4 md:pt-2">
-      <div className="container mx-auto flex h-12 items-center justify-between rounded-b-xl bg-gray-900/50 px-2 ps-3 outline outline-gray-50/10 backdrop-blur-lg md:rounded-full">
-        <Logo />
+    <header className="fixed inset-x-0 top-0 z-30 h-12 sm:top-2">
+      <div className="container mx-auto h-full md:px-1.5 xl:px-4">
+        <div className="flex size-full items-center justify-between rounded-b-xl border border-gray-50/10 bg-gray-900/50 ps-3 pe-2 backdrop-blur-lg md:rounded-full">
+          <Logo />
 
-        <MenuNavbar />
+          <MenuNavbar />
 
-        <div className="relative flex w-48 justify-end">
-          <SearchTrigger toggleSearch={setIsSearchOpen} />
+          <div className="relative flex w-48 justify-end">
+            <SearchTrigger toggleSearch={setIsSearchOpen} />
+          </div>
+
+          {isSearchOpen && <SearchModal toggleSearch={setIsSearchOpen} />}
         </div>
-
-        {isSearchOpen && <SearchModal toggleSearch={setIsSearchOpen} />}
       </div>
     </header>
   );
