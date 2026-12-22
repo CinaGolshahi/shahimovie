@@ -5,14 +5,18 @@ import ArtistDetailsLoader from "../../components/shared/artist-details-loader";
 import Breadcrumb from "../../components/ui/breadcrumb";
 import ProgressiveImage from "../../components/ui/progressive-image/ProgressiveImage";
 import TabsPattern from "../../components/ui/tabs-pattern";
-import { CreditsTab } from "../../components/ui/tabs-pattern/components";
+import {
+  CreditsTab,
+  GalleryTab,
+} from "../../components/ui/tabs-pattern/components";
 import { usePerson } from "../../hooks";
 import { formatDate, getAge, getTmdbImageUrl } from "../../utils";
 import OverviewModal from "./components";
 
 const ArtistDetails = () => {
   const { id } = useParams<{ id: string }>();
-  const { person, filmography, credits, personIsLoading } = usePerson(id);
+  const { person, filmography, credits, images, personIsLoading } =
+    usePerson(id);
 
   const [overviewModalIsOpen, setOverviewModalIsOpen] = useState(false);
 
@@ -215,6 +219,10 @@ const ArtistDetails = () => {
                     }
                   />
                 ),
+              },
+              {
+                label: "Gallery",
+                content: <GalleryTab profiles={images?.profiles} />,
               },
             ]}
           />
